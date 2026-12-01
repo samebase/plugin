@@ -22,6 +22,18 @@ relevant, and preserve unrelated user changes.
 For a review of several apps, compare each repository independently. Do not reuse one app's starter
 build or relevance result for another app.
 
+## v2453: The pull request comment gets its icons from the kit
+
+On 2026-12-02 the starter took one commit of [samebase/base](https://github.com/samebase/base),
+[`5c82a03`](https://github.com/samebase/base/commit/5c82a03fbdfc248697f746ad9fa6e10afcda4670), with
+two changes.
+
+- **`@samebase/alchemy-kit` 0.9.1.** The comment that a deploy writes on a pull request loads its
+  icons from the kit's own folder. With 0.9.0 the comment shows no icons. Relevant when
+  `package.json` has `@samebase/alchemy-kit` 0.9.0.
+- **Advisory of 2026-12-01.** The override `ws: 8.23.0` in `pnpm-workspace.yaml`, for
+  GHSA-37g9-w4hg-h9qr. Relevant when `pnpm audit` names it.
+
 ## v2450: The run record is `__deployment_run__`, and the deploy calls the shared workflow
 
 On 2026-12-01 the starter took four changes. Each is its own commit of
