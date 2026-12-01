@@ -22,6 +22,33 @@ relevant, and preserve unrelated user changes.
 For a review of several apps, compare each repository independently. Do not reuse one app's starter
 build or relevance result for another app.
 
+## v2450: The run record is `__deployment_run__`, and the deploy calls the shared workflow
+
+On 2026-12-01 the starter took four changes. Each is its own commit of
+[samebase/base](https://github.com/samebase/base), so an app can take any of them alone.
+
+- **Run record.** Commit
+  [`cebfc6e`](https://github.com/samebase/base/commit/cebfc6ea8d2bfbba399afa2d212526948b88fb38):
+  `alchemy.run.ts` takes `withRunRecord` from `@samebase/alchemy-kit/run-record` (0.9.0). From the
+  next deploy, each stage output holds the record of its deploy under `__deployment_run__`, in place
+  of `samebase.run`. Samebase reads both keys, so there is no order to keep and no second step.
+  Relevant when `alchemy.run.ts` calls `withRunRecord`. `Convex.withRunRecord` of
+  `@samebase/alchemy-convex` writes the same record from 0.50.0 on.
+- **Deploy workflow.** Commit
+  [`2fa2fec`](https://github.com/samebase/base/commit/2fa2fec20f1770caa449becfbc84adcc8b35e8f4):
+  `.github/workflows/alchemy.yml` calls the shared workflow
+  `samebase/samebase/.github/workflows/alchemy-deploy.yml` at a pinned commit. The stages and the
+  secret stay the same, and a pull request gets one comment with its stacks and their addresses.
+  Relevant when the app still has the long workflow of the starter and no deploy steps of its own.
+- **Client name.** Commit
+  [`434ae96`](https://github.com/samebase/base/commit/434ae96913f5c5735aec67cc52a83af617bcd3f2):
+  `/oauth-client.json` has `client_name`, which the admin list of `login.samebase.com` shows. The
+  sign-in page shows the host, not this name.
+- **Advisories of 2026-12-01.** Commit
+  [`5936418`](https://github.com/samebase/base/commit/5936418a9259c68f443ed47352b6ea5793b950f6):
+  `vite-plus` 1.5.1, `vitest` 5.1.0 and the override `cross-spawn: 7.1.2`, for GHSA-p79r-mf8q-r78h,
+  GHSA-5qr3-w62x-jmwx and GHSA-ghv9-86vm-4v8m. Relevant when `pnpm audit` names one of them.
+
 ## v2420: Sign-in at login.samebase.com, with no client registration
 
 On 2026-11-27 the starter moved its Google and GitHub sign-in from `https://id.samebase.com` to
