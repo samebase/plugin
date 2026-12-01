@@ -32,8 +32,9 @@ On 2026-12-01 the starter took four changes. Each is its own commit of
   `alchemy.run.ts` takes `withRunRecord` from `@samebase/alchemy-kit/run-record` (0.9.0). From the
   next deploy, each stage output holds the record of its deploy under `__deployment_run__`, in place
   of `samebase.run`. Samebase reads both keys, so there is no order to keep and no second step.
-  Relevant when `alchemy.run.ts` calls `withRunRecord`. `Convex.withRunRecord` of
-  `@samebase/alchemy-convex` writes the same record from 0.50.0 on.
+  Relevant when `alchemy.run.ts` calls `withRunRecord`. `Convex.withRunRecord` is gone from
+  `@samebase/alchemy-convex` 0.51.0, so an app that still calls it imports `withRunRecord` from
+  `@samebase/alchemy-kit/run-record`.
 - **Deploy workflow.** Commit
   [`2fa2fec`](https://github.com/samebase/base/commit/2fa2fec20f1770caa449becfbc84adcc8b35e8f4):
   `.github/workflows/alchemy.yml` calls the shared workflow
